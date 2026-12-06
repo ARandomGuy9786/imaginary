@@ -26,7 +26,7 @@ export default function Home() {
                 Registration for the Thai language course for international students is now open. Students must{" "}
                 <span className="a">register at the Language Centre</span> by <span className="d">15 November 2026</span> and{" "}
                 <span className="a">pay the course fee</span> <span className="d">within 7 days of registration</span>. Classes
-                start on <span className="d">Monday, 1 December 2026</span> in Building 3.
+                start on <span className="d">Tuesday, 1 December 2026</span> in Building 3.
               </p>
             </div>
             <div className="sheet found race-wrap">

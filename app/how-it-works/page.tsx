@@ -19,13 +19,13 @@ export default function HowItWorks() {
           <div className="demo"><ol>
             <li>Registration for the Thai language course for international students is now open.</li>
             <li>Students must register at the Language Centre by 15 November 2026 and pay the course fee within 7 days of registration.</li>
-            <li>Classes start on Monday, 1 December 2026 in Building 3.</li>
+            <li>Classes start on Tuesday, 1 December 2026 in Building 3.</li>
           </ol></div>
         </li>
         <li className="step">
           <span className="n" aria-hidden="true">2</span>
           <div><h2>Find the dates</h2><p className="t">Copied exactly as written, with the words around them as a label.</p></div>
-          <div className="demo focus">Students must register at the Language Centre by <span className="d">15 November 2026</span> and pay the course fee <span className="d">within 7 days of registration</span>. Classes start on <span className="d">Monday, 1 December 2026</span> in Building 3.</div>
+          <div className="demo focus">Students must register at the Language Centre by <span className="d">15 November 2026</span> and pay the course fee <span className="d">within 7 days of registration</span>. Classes start on <span className="d">Tuesday, 1 December 2026</span> in Building 3.</div>
         </li>
         <li className="step">
           <span className="n" aria-hidden="true">3</span>
@@ -38,7 +38,7 @@ export default function HowItWorks() {
           <div className="demo">
             <span className="pick">Registration for the Thai language course for international students is now open.</span>{" "}
             <span className="pick">Students must register at the Language Centre by 15 November 2026 and pay the course fee within 7 days of registration.</span>{" "}
-            <span className="pick">Classes start on Monday, 1 December 2026 in Building 3.</span>{" "}
+            <span className="pick">Classes start on Tuesday, 1 December 2026 in Building 3.</span>{" "}
             <span style={{ color: "var(--soft)" }}>Please bring a copy of your passport on the first day. The Language Centre is open from 9:00 to 16:00 on weekdays.</span>
           </div>
         </li>
@@ -49,7 +49,7 @@ export default function HowItWorks() {
           <h2 className="h2">Dates it finds</h2>
           <ul className="tbl">
             <li><b><span className="dot" />15 November 2026</b><span>Day, month, year</span></li>
-            <li><b><span className="dot" />Monday, 1 December</b><span>With a weekday</span></li>
+            <li><b><span className="dot" />Tuesday, 1 December</b><span>With a weekday</span></li>
             <li><b><span className="dot" />15/11/2026</b><span>Numbers</span></li>
             <li><b><span className="dot" />Within 7 days of registration</b><span>Shown as written, never turned into a date</span></li>
             <li><b><span className="dot" />Next Friday</b><span>Shown as written</span></li>

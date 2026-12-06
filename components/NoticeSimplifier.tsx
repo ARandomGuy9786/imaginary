@@ -17,7 +17,7 @@ const EXAMPLES = [
   },
   {
     label: "Thai language course",
-    text: "Registration for the Thai language course for international students is now open. Students must register at the Language Centre by 15 November 2026 and pay the course fee within 7 days of registration. Classes start on Monday, 1 December 2026 in Building 3. Please bring a copy of your passport on the first day. The Language Centre is open from 9:00 to 16:00 on weekdays.",
+    text: "Registration for the Thai language course for international students is now open. Students must register at the Language Centre by 15 November 2026 and pay the course fee within 7 days of registration. Classes start on Tuesday, 1 December 2026 in Building 3. Please bring a copy of your passport on the first day. The Language Centre is open from 9:00 to 16:00 on weekdays.",
   },
   { label: "Exam timetable", text: "The Semester 2 exam timetable will be announced on 20 December 2026." },
 ];
