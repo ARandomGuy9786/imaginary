@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  findDates,
   MAX_NOTICE_LENGTH,
   MESSAGES,
   readNotice,
@@ -107,5 +108,37 @@ describe("Input checks (E1, E4, E5)", () => {
 
   it("E4: rejects a notice with no English letters", () => {
     expect(validateNotice("ประกาศ การลงทะเบียนเรียน")).toMatchObject({ ok: false, code: "not_english" });
+  });
+});
+
+describe("Lin's US-04 code review, 6 Dec (each sentence is Lin's own example)", () => {
+  it("does not read 'may' (the verb) as the month May", () => {
+    expect(readNotice("Students aged 18 may apply for the hardship fund.").dates).toEqual([]);
+    expect(findDates("The deadline is 18 May 2026.").map((d) => d.text)).toEqual(["18 May 2026"]);
+    expect(findDates("Register by 15 november 2026.").map((d) => d.text)).toEqual(["15 november 2026"]); // a year makes it clear
+  });
+
+  it("keeps a passive sentence whole instead of leaving 'Be made'", () => {
+    expect(readNotice("Payment must be made by 15 November 2026.").actions).toEqual(["Payment must be made"]);
+    expect(readNotice("Forms should be submitted to the Registry by 1 December 2026.").actions).toEqual([
+      "Forms should be submitted to the Registry",
+    ]);
+  });
+
+  it("keeps the subject when someone else does the action", () => {
+    expect(readNotice("The office must receive your form by 20 November 2026.").actions).toEqual([
+      "The office must receive your form",
+    ]);
+  });
+
+  it("understands 'are reminded to' and labels the date with the action", () => {
+    const r = readNotice("Students are reminded to renew their visa before 30 November 2026.");
+    expect(r.actions).toEqual(["Renew their visa"]);
+    expect(r.dates).toEqual([{ when: "30 November 2026", label: "Renew their visa" }]);
+  });
+
+  it("does not turn 'Please note that …' into an action", () => {
+    expect(readNotice("Please note that the library is closed on Monday.").actions).toEqual([]);
+    expect(readNotice("Please note that students must register by 15 November 2026.").actions).toEqual(["Register"]);
   });
 });

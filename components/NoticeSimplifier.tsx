@@ -28,6 +28,7 @@ export default function NoticeSimplifier() {
   const [notice, setNotice] = useState("");
   const [status, setStatus] = useState<Status>("editing");
   const [message, setMessage] = useState<string | null>(null);
+  const [errorKind, setErrorKind] = useState<"network" | "server">("network");
   const [result, setResult] = useState<NoticeResult | null>(null);
   const [submitted, setSubmitted] = useState("");
   const inFlight = useRef(false);
@@ -61,6 +62,7 @@ export default function NoticeSimplifier() {
           setMessage(data.message);
           setStatus("editing");
         } else {
+          setErrorKind("server"); // the app answered, but with an error (for example 500)
           setStatus("error");
         }
         return;
@@ -73,7 +75,8 @@ export default function NoticeSimplifier() {
         if (window.matchMedia("(max-width: 900px)").matches) resultRef.current?.scrollIntoView({ block: "start" });
       });
     } catch {
-      setStatus("error"); // network failure or server down
+      setErrorKind("network"); // the request never reached the app
+      setStatus("error");
     } finally {
       inFlight.current = false;
     }
@@ -201,7 +204,7 @@ export default function NoticeSimplifier() {
       <div>
         {status === "error" && (
           <div className="alert" role="alert" data-testid="error">
-            <p><span className="ic i-warn" aria-hidden="true" />We could not read this notice. Check your connection and try again.</p>
+            <p><span className="ic i-warn" aria-hidden="true" />{errorKind === "network" ? "We could not read this notice. Check your connection and try again." : "We could not read this notice because of a problem on our side. Try again in a moment."}</p>
             <button type="button" className="btn btn-main btn-sm" data-testid="try-again" onClick={() => submit(notice)}>
               <span className="ic i-retry" aria-hidden="true" />Try again
             </button>
