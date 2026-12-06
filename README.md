@@ -56,7 +56,7 @@ For development with automatic reload: `npm run dev`.
 npm test
 ```
 
-25 automated tests check the AI safety check (`tests/ai.test.ts`), the focus view of the original notice (`tests/focus.test.ts`) and the Lab 6-1 examples (GWT-1, GWT-3, GWT-4, GWT-5), the Lab 6-2 rules (E2, E3), the three-sentence summary and the input checks (E1, E4, E5). Manual tests for Lab 11-1 are in the course folder `Lab11-1`.
+30 automated tests check the AI safety check (`tests/ai.test.ts`), the focus view of the original notice (`tests/focus.test.ts`) and the Lab 6-1 examples (GWT-1, GWT-3, GWT-4, GWT-5), the Lab 6-2 rules (E2, E3), the three-sentence summary, the input checks (E1, E4, E5) and five example sentences from the team's US-04 code review. Manual tests for Lab 11-1 are in the course folder `Lab11-1`.
 
 ## Assumptions to confirm with Teletubbies
 
