@@ -2,13 +2,15 @@
 
 Built by **ROCKER NIKIVII** (Min Htet Aung 6705140054, Lin Khant Pyae 6705140055, Nay Linn Htin 6705140047) for the Customer Team **Teletubbies**. Course 192-304 Agile Software Development.
 
-A student pastes a university notice. The page shows:
+The site has five pages: **Home** (`/`), the **Notice Simplifier** (`/notices`), **How it works**, **Privacy** and **Help**. The design is described in `docs/design/` (UI requirements and design brief; approved 6 December 2026).
+
+On the Notice Simplifier, a student pastes a university notice. The page shows:
 
 - a short **summary** (at most three sentences, copied from the notice),
 - every **date and deadline**, each with a label saying what it is for,
 - every **action** the student must take,
 - **"None identified"** when a notice has no date or no action — it never guesses,
-- the **original notice** beside the result, so the student can check it.
+- the **original notice** beside the result, with its dates underlined and its actions in bold, so the student can check each one.
 
 There is no account, and the notice is never saved.
 
@@ -39,7 +41,7 @@ For development with automatic reload: `npm run dev`.
 npm test
 ```
 
-12 automated tests check the Lab 6-1 examples (GWT-1, GWT-3, GWT-4, GWT-5), the Lab 6-2 rules (E2, E3), the three-sentence summary and the input checks (E1, E4, E5). Manual tests for Lab 11-1 are in the course folder `Lab11-1`.
+15 automated tests check the focus view of the original notice (`tests/focus.test.ts`) and the Lab 6-1 examples (GWT-1, GWT-3, GWT-4, GWT-5), the Lab 6-2 rules (E2, E3), the three-sentence summary and the input checks (E1, E4, E5). Manual tests for Lab 11-1 are in the course folder `Lab11-1`.
 
 ## Assumptions to confirm with Teletubbies
 
@@ -47,7 +49,7 @@ npm test
 |---|---|
 | Summary is at most 3 sentences | Q5 |
 | Notices longer than 5,000 characters are refused with a message | A2 |
-| A notice with no English letters gets "Only notices written in English are supported for now" | Q2 |
+| A notice with no English letters gets "Only notices in English are supported for now." | Q2 |
 | After an error, the notice stays in the box | Q14 |
 | No outside AI service is used, so no third party receives the notice | Q11 |
 
@@ -60,9 +62,19 @@ npm test
 ## Project layout
 
 ```
-app/page.tsx                  page layout, header and footer
-components/NoticeSimplifier.tsx  the notice box, buttons, loading, errors and results
-app/api/summarise/route.ts    POST /api/summarise — checks the notice and returns the result
-lib/notice.ts                 the notice-reading rules
-tests/notice.test.ts          automated tests
+app/layout.tsx                 fonts (self-hosted), header, footer
+app/page.tsx                   Home
+app/notices/page.tsx           Notice Simplifier page
+app/how-it-works, privacy, help  the information pages
+app/not-found.tsx              page not found
+app/api/summarise/route.ts     POST /api/summarise: checks the notice and returns the result
+app/globals.css                the whole design system (light "studio" and dark "dusk" themes)
+components/NoticeSimplifier.tsx  the tool: notice box, examples, loading, errors, result
+components/SiteHeader.tsx      one header for every page, with the phone menu
+lib/notice.ts                  the notice-reading rules
+lib/focus.ts                   marks dates and actions inside the original notice
+docs/design/                   UI requirements and design brief
+design/                        the approved design drafts (design/site) and earlier explorations
+public/icons/                  Phosphor icons (MIT)
+tests/                         automated tests
 ```

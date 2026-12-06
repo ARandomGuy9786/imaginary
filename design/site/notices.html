@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notice Simplifier · IMAGINARY</title>
+<meta name="description" content="IMAGINARY shows every date, every action and a short summary of a university notice, copied from the notice itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+  <a class="mark" href="index.html" aria-label="IMAGINARY home"><span class="sq" aria-hidden="true"></span>IMAGINARY</a>
+  <nav class="nav" aria-label="Main"><a href="notices.html" aria-current="page">Notices</a><a href="how-it-works.html">How it works</a><a href="privacy.html">Privacy</a><a href="help.html">Help</a></nav>
+  
+  <button class="btn btn-line btn-sm menu-btn" aria-expanded="false"><span class="ic i-menu"></span>Menu</button>
+</div></header>
+<main id="main">
+<style>
+.tool-head{padding:40px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.tool-head p{color:var(--mute);margin-top:8px}
+.work{display:grid;grid-template-columns:5fr 6fr;gap:28px;align-items:start}
+.pane{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+label.lbl{display:block;font-weight:800;font-size:18px}
+.warn{display:flex;gap:10px;align-items:flex-start;margin:12px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--rc);color:var(--graphite);font-size:15px}
+.warn .ic{margin-top:3px}
+textarea{width:100%;min-height:230px;resize:vertical;font:450 17px/1.6 var(--read);color:var(--ink);background:var(--ground);border:1.5px solid var(--line);border-radius:var(--rc);padding:14px}
+textarea:focus{outline:none;border-color:var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.count{color:var(--mute);font-size:14px}
+.btns{display:flex;gap:10px}
+.try{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:15px}
+.chip:hover{border-color:var(--ink)}
+.empty{padding:0;overflow:hidden}
+.empty .ph{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.empty .ph div{padding:20px;border-left:1px solid var(--line)}
+.empty .ph div:first-child{border-left:0}
+.bone{height:26px;border-radius:6px;background:var(--floor);width:80%}
+.bone.s{height:10px;width:60%;margin-top:12px}
+.empty .explain{padding:26px 28px}
+.explain h2{font:800 26px/1.1 var(--display);font-stretch:70%}
+.explain ul{margin-top:18px}
+.explain li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.explain li:first-child{border-top:0}
+.explain b{display:block}.explain p{color:var(--mute);font-size:15px}
+@media (max-width:900px){.work{grid-template-columns:1fr}.empty .ph{grid-template-columns:1fr}.empty .ph div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<div class="wrap">
+  <div class="tool-head"><div><h1 class="h2">Notice Simplifier</h1><p>Paste the text of one university notice. English only for now.</p></div></div>
+  <div class="work">
+    <section class="pane" aria-label="Your notice">
+      <label class="lbl" for="notice">Paste a university notice</label>
+      <p class="warn" role="note"><span class="ic i-warn"></span>Do not paste personal information such as your passport number, student ID or phone number.</p>
+      <textarea id="notice" aria-describedby="count"></textarea>
+      <div class="bar"><span class="count" id="count">0 / 5,000 characters</span>
+        <div class="btns"><button class="btn btn-line btn-sm" disabled>Clear</button><button class="btn btn-main">Summarise notice</button></div></div>
+      <div class="try"><p class="caps">Try an example</p>
+        <div class="chips"><button class="chip">Scholarship deadline</button><button class="chip">Thai language course</button><button class="chip">Exam timetable</button></div></div>
+    </section>
+    <section class="sheet empty" aria-label="Result">
+      <div class="ph" aria-hidden="true"><div><div class="bone"></div><div class="bone s"></div></div><div><div class="bone"></div><div class="bone s"></div></div><div><div class="bone"></div><div class="bone s"></div></div></div>
+      <div class="explain"><h2>Your result appears here</h2>
+        <ul>
+          <li><span class="dot" style="margin-top:7px"></span><div><b>Dates</b><p>Every date in the notice, exactly as written, with what it is for.</p></div></li>
+          <li><span class="ic i-check" style="margin-top:3px"></span><div><b>What you need to do</b><p>Every action, starting with a verb.</p></div></li>
+          <li><span class="ic i-quote" style="margin-top:3px"></span><div><b>Summary</b><p>Three sentences or fewer from the notice itself.</p></div></li>
+          <li><span class="ic i-eye" style="margin-top:3px"></span><div><b>Your notice, in focus</b><p>The original, with its dates and actions marked so you can check them.</p></div></li>
+        </ul></div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div><a class="mark" href="index.html"><span class="sq" aria-hidden="true"></span>IMAGINARY</a>
+    <p style="margin-top:14px">IMAGINARY gives guidance, not official university decisions. Always check the original notice.</p></div>
+  <ul><li><a href="notices.html">Notice Simplifier</a></li><li><a href="how-it-works.html">How it works</a></li>
+    <li><a href="privacy.html">Privacy</a></li><li><a href="help.html">Help</a></li></ul>
+  <div><p><a href="https://github.com/ARandomGuy9786/imaginary"><span class="ic i-gh"></span> Source code</a></p>
+    <p>Built by ROCKER NIKIVII for Teletubbies, 192-304 Agile Software Development.</p></div>
+</div></footer>
+</body></html>

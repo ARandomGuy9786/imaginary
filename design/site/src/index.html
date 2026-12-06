@@ -1,0 +1,118 @@
+<style>
+.hero{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center;padding:64px 0 72px}
+.hero .lead{margin-top:20px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero .note{margin-top:18px;display:flex;gap:8px;align-items:center;color:var(--mute);font-size:15px}
+.stage{position:relative;padding:8px 0 40px}
+.paper{background:var(--paper);border-radius:var(--r);padding:22px 24px 56px;border:1px solid var(--line);max-width:470px}
+.paper .focus{font-size:17px;line-height:1.65;margin-top:10px}
+.result{position:relative;margin:-34px 0 0 auto;width:88%;padding:0}
+.result .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.result .acts{padding:6px 20px 14px}
+.result .race .when{font-size:24px}
+.what-sec{padding:88px 0;border-top:1px solid var(--line)}
+.what-sec .grid{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start;margin-top:36px}
+.annot{font-size:22px;line-height:1.7}
+.keys li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.keys li:first-child{border-top:0;padding-top:4px}
+.keys b{display:block;font-size:18px}
+.keys p{color:var(--mute);margin-top:4px}
+.keys .k{width:22px;height:22px;display:grid;place-items:center;margin-top:3px}
+.for{padding:88px 0;border-top:1px solid var(--line)}
+.inbox{margin-top:32px;border-top:1px solid var(--ink)}
+.inbox li{display:grid;grid-template-columns:180px 1fr 280px;gap:28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.inbox .src{display:flex;gap:10px;align-items:center;font-weight:700}
+.inbox .msg{color:var(--graphite)}
+.inbox .got{display:flex;gap:10px;align-items:baseline;font-weight:700}
+.dusk{background:#14181C;color:#ECEBE6;border-radius:20px;padding:64px 56px;margin-top:8px;display:grid;grid-template-columns:5fr 6fr;gap:56px}
+.dusk .caps{color:#A6ABA5}.dusk p{color:#C9CCC6}
+.dusk .ex{border-top:1px solid #323A42;padding:18px 0}
+.dusk .ex:first-child{border-top:0;padding-top:0}
+.dusk q{display:block;color:#ECEBE6;font-size:18px}
+.dusk .out{display:flex;gap:10px;align-items:baseline;margin-top:8px;color:#ECEBE6;font-weight:700}
+.dusk .dot{background:#FF8A3D;box-shadow:0 0 10px 1px rgba(255,138,61,.55)}
+.dusk a{color:#ECEBE6;font-weight:700}
+@media (prefers-color-scheme:dark){.dusk{background:#1D2328;box-shadow:0 0 0 1px #323A42}}
+.next{padding:88px 0 0}
+.next ul{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.next li{padding:20px 0;border-top:1px solid var(--line)}
+.next .tag{display:inline-block;margin-left:10px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--mute);font-weight:700}
+.privacy{margin-top:72px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.privacy p{display:flex;gap:10px;align-items:center;font-weight:700}
+@media (max-width:900px){.hero,.what-sec .grid,.dusk{grid-template-columns:1fr}.hero{padding:36px 0 48px;gap:36px}
+  .inbox li{grid-template-columns:1fr;gap:6px}.next ul{grid-template-columns:1fr}.dusk{padding:36px 22px}.result{width:94%}
+  .privacy{flex-direction:column;align-items:flex-start}.annot{font-size:18px}}
+</style>
+
+<div class="wrap">
+<section class="hero">
+  <div>
+    <h1 class="h1">Know what a university notice asks you to do, and by when.</h1>
+    <p class="lead">Paste a notice. IMAGINARY shows every date, every action and a three-sentence summary, all copied from the notice itself. It never guesses.</p>
+    <div class="row"><a class="btn btn-main" href="notices.html"><span class="ic i-clip"></span>Paste a notice</a>
+      <a class="btn btn-line" href="how-it-works.html">See how it works</a></div>
+    <p class="note"><span class="ic i-lock"></span>No account. Your notice is not saved.</p>
+  </div>
+  <div class="stage glow">
+    <div class="paper">
+      <p class="caps">Example notice · Language Centre</p>
+      <p class="focus">Registration for the Thai language course for international students is now open. Students must <span class="a">register at the Language Centre</span> by <span class="d">15 November 2026</span> and <span class="a">pay the course fee</span> <span class="d">within 7 days of registration</span>. Classes start on <span class="d">Monday, 1 December 2026</span> in Building 3.</p>
+    </div>
+    <div class="sheet result">
+      <div class="top"><span class="caps">What IMAGINARY found</span><span class="caps">First 2 of 3 dates</span></div>
+      <ul class="race">
+        <li><div class="when"><span class="dot"></span>15 November 2026</div><div class="what">Register at the Language Centre</div></li>
+        <li><div class="when"><span class="dot"></span>Within 7 days of registration</div><div class="what">Pay the course fee</div></li>
+      </ul>
+      <ul class="acts" style="border-top:1px solid var(--line)">
+        <li><span class="ic i-check"></span>Register at the Language Centre</li>
+        <li><span class="ic i-check"></span>Pay the course fee</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="what-sec"><div class="wrap">
+  <h2 class="h2">Three things, pulled from the notice</h2>
+  <div class="grid">
+    <p class="annot focus">The Semester 2 scholarship application is open. Students who wish to apply <span class="a">must submit the application form to the Student Affairs Office</span> by <span class="d">15 November 2026</span>. Late applications will not be accepted.</p>
+    <ul class="keys">
+      <li><span class="k"><span class="dot"></span></span><div><b>Every date, exactly as written</b><p>"15 November 2026", labelled with what it is for. "Within 7 days" stays "within 7 days".</p></div></li>
+      <li><span class="k"><span class="ic i-check"></span></span><div><b>Every action, starting with a verb</b><p>Submit the application form to the Student Affairs Office.</p></div></li>
+      <li><span class="k"><span class="ic i-quote"></span></span><div><b>A summary of three sentences or fewer</b><p>Picked from the notice's own sentences, in their own order.</p></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="for"><div class="wrap">
+  <h2 class="h2">For international students in Thailand</h2>
+  <p class="lead" style="margin-top:14px">Official notices are long, formal and easy to misread in a second language. These are the ones that cost students the most when missed.</p>
+  <ul class="inbox">
+    <li><span class="src"><span class="ic i-mail"></span>University email</span><span class="msg">Scholarship applications for Semester 2 must be submitted to the Student Affairs Office by 15 November 2026.</span><span class="got"><span class="dot"></span>1 date · 1 action</span></li>
+    <li><span class="src"><span class="ic i-chat"></span>LINE group</span><span class="msg">Thai language course registration is now open. Please register at the Language Centre.</span><span class="got">No date · 1 action</span></li>
+    <li><span class="src"><span class="ic i-pin"></span>Notice board</span><span class="msg">The Semester 2 exam timetable will be announced on 20 December 2026.</span><span class="got"><span class="dot"></span>1 date · No action</span></li>
+  </ul>
+</div></section>
+
+<div class="wrap">
+<section class="dusk">
+  <div><h2 class="h2">It never guesses</h2>
+    <p style="margin-top:16px">A wrong deadline is worse than none. IMAGINARY only copies what the notice says. When a notice has no date or no action, it tells you so.</p>
+    <p style="margin-top:16px"><a href="how-it-works.html">How it reads a notice <span class="ic i-arrow"></span></a></p></div>
+  <div>
+    <div class="ex"><p class="caps">The notice says</p><q>Registration for the Thai language course is now open.</q><p class="out">Dates: None identified</p></div>
+    <div class="ex"><p class="caps">The notice says</p><q>Pay the course fee within 7 days of registration.</q><p class="out"><span class="dot"></span>Within 7 days of registration</p></div>
+  </div>
+</section>
+
+<section class="next">
+  <h2 class="h2">What we are building next</h2>
+  <ul>
+    <li><p class="h3"><span class="ic i-lang"></span> Thai phrases <span class="tag">In development</span></p><p style="color:var(--mute);margin-top:6px">Useful Thai for the university, transport, restaurants, shopping and emergencies, with pronunciation you can read.</p></li>
+    <li><p class="h3"><span class="ic i-chats"></span> Ask a question <span class="tag">In development</span></p><p style="color:var(--mute);margin-top:6px">Questions about university and daily life in Thailand, answered in simple English, with a pointer to the official source.</p></li>
+  </ul>
+</section>
+
+<section class="privacy"><p><span class="ic i-lock"></span>No account. Your notice is read, shown back to you, and forgotten.</p><a class="btn btn-line btn-sm" href="privacy.html">Read the privacy page</a></section>
+</div>

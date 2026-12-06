@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works · IMAGINARY</title>
+<meta name="description" content="IMAGINARY shows every date, every action and a short summary of a university notice, copied from the notice itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+  <a class="mark" href="index.html" aria-label="IMAGINARY home"><span class="sq" aria-hidden="true"></span>IMAGINARY</a>
+  <nav class="nav" aria-label="Main"><a href="notices.html">Notices</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="privacy.html">Privacy</a><a href="help.html">Help</a></nav>
+  <a class="btn btn-main btn-sm" href="notices.html">Open the Notice Simplifier</a>
+  <button class="btn btn-line btn-sm menu-btn" aria-expanded="false"><span class="ic i-menu"></span>Menu</button>
+</div></header>
+<main id="main">
+<style>
+.intro{padding:56px 0 40px;display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:end}
+.steps{border-top:1px solid var(--ink)}
+.step{display:grid;grid-template-columns:90px 4fr 7fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
+.step .n{font:800 56px/0.9 var(--display);font-stretch:60%;color:var(--mute)}
+.step h2{font:800 26px/1.1 var(--display);font-stretch:72%}
+.step p.t{color:var(--mute);margin-top:8px}
+.demo{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;font-size:16px;line-height:1.7}
+.demo ol li{padding:6px 0;border-top:1px dashed var(--line)}.demo ol li:first-child{border-top:0}
+.demo .pick{background:var(--floor);border-radius:6px;padding:1px 4px;color:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:72px 0 0}
+.tbl li{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.tbl li b{display:flex;gap:10px;align-items:baseline}
+.cant li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.cant .ic{margin-top:4px}
+.why{margin-top:72px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.why .ic{width:28px;height:28px}
+@media (max-width:900px){.intro,.cols{grid-template-columns:1fr;gap:20px}.step{grid-template-columns:1fr;gap:12px}.step .n{font-size:40px}}
+</style>
+<div class="wrap">
+  <section class="intro"><h1 class="h1">How IMAGINARY reads a notice</h1>
+    <p class="lead">It follows fixed rules and only copies words that are already in the notice. Here is the same notice at each step.</p></section>
+
+  <ol class="steps">
+    <li class="step"><span class="n" aria-hidden="true">1</span><div><h2>Split into sentences</h2><p class="t">So each date and action can be traced to the sentence it came from.</p></div>
+      <div class="demo"><ol><li>Registration for the Thai language course for international students is now open.</li><li>Students must register at the Language Centre by 15 November 2026 and pay the course fee within 7 days of registration.</li><li>Classes start on Monday, 1 December 2026 in Building 3.</li></ol></div></li>
+    <li class="step"><span class="n" aria-hidden="true">2</span><div><h2>Find the dates</h2><p class="t">Copied exactly as written, with the words around them as a label.</p></div>
+      <div class="demo focus">Students must register at the Language Centre by <span class="d">15 November 2026</span> and pay the course fee <span class="d">within 7 days of registration</span>. Classes start on <span class="d">Monday, 1 December 2026</span> in Building 3.</div></li>
+    <li class="step"><span class="n" aria-hidden="true">3</span><div><h2>Find the actions</h2><p class="t">Sentences that ask you to do something: "must", "please", or a sentence that starts with a verb.</p></div>
+      <div class="demo focus">Students must <span class="a">register at the Language Centre</span> by 15 November 2026 and <span class="a">pay the course fee</span> within 7 days of registration. Please <span class="a">bring a copy of your passport on the first day</span>.</div></li>
+    <li class="step"><span class="n" aria-hidden="true">4</span><div><h2>Pick the summary</h2><p class="t">Up to three sentences: the first one, and the ones with dates or actions, kept in their order.</p></div>
+      <div class="demo"><span class="pick">Registration for the Thai language course for international students is now open.</span> <span class="pick">Students must register at the Language Centre by 15 November 2026 and pay the course fee within 7 days of registration.</span> <span class="pick">Classes start on Monday, 1 December 2026 in Building 3.</span> <span style="color:var(--soft)">Please bring a copy of your passport on the first day. The Language Centre is open from 9:00 to 16:00 on weekdays.</span></div></li>
+  </ol>
+
+  <section class="cols">
+    <div><h2 class="h2">Dates it finds</h2>
+      <ul class="tbl" style="margin-top:20px">
+        <li><b><span class="dot"></span>15 November 2026</b><span>Day, month, year</span></li>
+        <li><b><span class="dot"></span>Monday, 1 December</b><span>With a weekday</span></li>
+        <li><b><span class="dot"></span>15/11/2026</b><span>Numbers</span></li>
+        <li><b><span class="dot"></span>Within 7 days of registration</b><span>Shown as written, never turned into a date</span></li>
+        <li><b><span class="dot"></span>Next Friday</b><span>Shown as written</span></li>
+      </ul></div>
+    <div><h2 class="h2">What it cannot do yet</h2>
+      <ul class="cant" style="margin-top:20px">
+        <li><span class="ic i-warn"></span>Dates written in other ways, such as "the end of term".</li>
+        <li><span class="ic i-warn"></span>Actions not written as instructions, such as "Students are reminded that fees are due".</li>
+        <li><span class="ic i-warn"></span>Notices in Thai. Paste the English version if there is one.</li>
+        <li><span class="ic i-warn"></span>Decide anything for you. The university's notice is always the final word.</li>
+      </ul></div>
+  </section>
+
+  <section class="why"><span class="ic i-cpu"></span><div><h2 class="h3">Why there is no AI model in this version</h2>
+    <p style="color:var(--mute);margin-top:6px">The team has no paid AI service. Reading with fixed rules has one big advantage: because it only copies words from the notice, it cannot invent a date or an action.</p></div></section>
+</div>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div><a class="mark" href="index.html"><span class="sq" aria-hidden="true"></span>IMAGINARY</a>
+    <p style="margin-top:14px">IMAGINARY gives guidance, not official university decisions. Always check the original notice.</p></div>
+  <ul><li><a href="notices.html">Notice Simplifier</a></li><li><a href="how-it-works.html">How it works</a></li>
+    <li><a href="privacy.html">Privacy</a></li><li><a href="help.html">Help</a></li></ul>
+  <div><p><a href="https://github.com/ARandomGuy9786/imaginary"><span class="ic i-gh"></span> Source code</a></p>
+    <p>Built by ROCKER NIKIVII for Teletubbies, 192-304 Agile Software Development.</p></div>
+</div></footer>
+</body></html>

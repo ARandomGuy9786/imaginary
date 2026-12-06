@@ -1,0 +1,48 @@
+<style>
+.tool-head{padding:40px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.tool-head p{color:var(--mute);margin-top:8px}
+.work{display:grid;grid-template-columns:5fr 7fr;gap:28px;align-items:start}
+.pane{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:sticky;top:16px}
+.pane .focus{font-size:18px;line-height:1.7;margin-top:12px}
+.pane .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.legend{display:flex;gap:16px;margin-top:14px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend u{color:var(--ink);font-weight:700;text-decoration-thickness:2px}
+.res{overflow:hidden}
+.res .top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.res .race{border-bottom:1px solid var(--line)}
+.res .race .when{font-size:26px}
+.res .body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.res .body section{padding:20px 22px}
+.res .body section+section{border-left:1px solid var(--line)}
+.res h2{display:flex;gap:8px;align-items:center;font:800 13px/1 var(--display);font-stretch:135%;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.sum p+p{margin-top:8px}
+@media (max-width:900px){.work{grid-template-columns:1fr}.pane{position:static;order:2}.res .body{grid-template-columns:1fr}.res .body section+section{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<div class="wrap">
+  <div class="tool-head"><div><h1 class="h2">Notice Simplifier</h1><p>Result for the notice you pasted. Always check it against the original.</p></div></div>
+  <div class="work">
+    <section class="pane" aria-label="Your notice, in focus">
+      <p class="caps">Your notice</p>
+      <p class="focus">Registration for the Thai language course for international students is now open. Students must <span class="a">register at the Language Centre</span> by <span class="d">15 November 2026</span> and <span class="a">pay the course fee</span> <span class="d">within 7 days of registration</span>. Classes start on <span class="d">Monday, 1 December 2026</span> in Building 3. Please <span class="a">bring a copy of your passport on the first day</span>. The Language Centre is open from 9:00 to 16:00 on weekdays.</p>
+      <div class="legend"><span><u>Underlined</u> a date</span><span><b style="color:var(--ink)">Bold</b> an action</span></div>
+      <div class="row"><a class="btn btn-main btn-sm" href="notices.html"><span class="ic i-clip"></span>Summarise another notice</a><button class="btn btn-line btn-sm"><span class="ic i-pen"></span>Edit this notice</button></div>
+    </section>
+    <div class="glow"><article class="sheet res" aria-label="Result">
+      <div class="top"><span class="caps">Dates · in the order they appear</span><span class="caps">3 dates</span></div>
+      <ul class="race">
+        <li><div class="when"><span class="dot"></span>15 November 2026</div><div class="what">Register at the Language Centre</div></li>
+        <li><div class="when"><span class="dot"></span>Within 7 days of registration</div><div class="what">Pay the course fee</div></li>
+        <li><div class="when"><span class="dot"></span>Monday, 1 December 2026</div><div class="what">Classes start in Building 3</div></li>
+      </ul>
+      <div class="body">
+        <section><h2><span class="ic i-check"></span>What you need to do</h2>
+          <ul class="acts"><li><span class="ic i-check"></span>Register at the Language Centre</li><li><span class="ic i-check"></span>Pay the course fee</li><li><span class="ic i-check"></span>Bring a copy of your passport on the first day</li></ul></section>
+        <section class="sum"><h2><span class="ic i-quote"></span>Summary</h2>
+          <p>Registration for the Thai language course for international students is now open.</p>
+          <p>Students must register at the Language Centre by 15 November 2026 and pay the course fee within 7 days of registration.</p>
+          <p>Classes start on Monday, 1 December 2026 in Building 3.</p></section>
+      </div>
+    </article></div>
+  </div>
+</div>

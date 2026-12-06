@@ -28,10 +28,11 @@ export type ValidationResult =
   | { ok: true; notice: string }
   | { ok: false; code: "empty" | "too_long" | "not_english"; message: string };
 
+/** Wording from docs/design/01_UI_Requirements.md (UI-N-11 to UI-N-13). */
 export const MESSAGES = {
-  empty: "Please paste the text of a university notice first.",
-  too_long: `This notice is too long. The limit is ${MAX_NOTICE_LENGTH.toLocaleString("en-US")} characters.`,
-  not_english: "Only notices written in English are supported for now.",
+  empty: "Paste the text of a notice first.",
+  too_long: `This notice is longer than ${MAX_NOTICE_LENGTH.toLocaleString("en-US")} characters. Paste the part that matters, or split it.`,
+  not_english: "Only notices in English are supported for now.",
 } as const;
 
 /** Checks a notice before any work is done (E1, E4, E5). */

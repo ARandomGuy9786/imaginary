@@ -1,0 +1,37 @@
+<style>
+.intro{padding:56px 0 40px;display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:end}
+.layout{display:grid;grid-template-columns:7fr 4fr;gap:56px;align-items:start}
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:800;font-size:18px;cursor:pointer;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{transition:transform .2s}
+.faq details[open] summary .ic{transform:rotate(180deg)}
+.faq details p{padding:0 0 22px;color:var(--graphite);max-width:40em}
+.side section{padding:22px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.side section+section{margin-top:18px}
+.side ul li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.side ul li:first-child{border-top:0}
+.side .ic{margin-top:4px}
+@media (max-width:900px){.intro,.layout{grid-template-columns:1fr;gap:24px}}
+</style>
+<div class="wrap">
+  <section class="intro"><h1 class="h1">Help and questions</h1><p class="lead">Short answers about results, pasting and privacy.</p></section>
+  <div class="layout">
+    <div class="faq">
+      <details open><summary>Why does it say "None identified"?<span class="ic i-caret"></span></summary><p>The notice has no date, or no action, written in a way IMAGINARY recognises. It shows "None identified" instead of guessing. Read the original notice to be sure.</p></details>
+      <details><summary>A date I can see is missing. Why?<span class="ic i-caret"></span></summary><p>Some dates are written in ways the rules do not recognise yet, such as "the end of term". The original notice is always shown beside the result so you can check.</p></details>
+      <details><summary>Can I paste a notice in Thai?<span class="ic i-caret"></span></summary><p>Not yet. Only notices in English are supported for now. If the university published an English version, paste that.</p></details>
+      <details><summary>Is my notice saved?<span class="ic i-caret"></span></summary><p>No. It is read in memory, shown back to you and forgotten. See the privacy page for the details.</p></details>
+      <details><summary>Is the result an official university decision?<span class="ic i-caret"></span></summary><p>No. IMAGINARY gives guidance only. The university's notice is always the final word.</p></details>
+    </div>
+    <aside class="side">
+      <section><h2 class="h3">Pasting tips</h2><ul style="margin-top:10px">
+        <li><span class="ic i-mail"></span>From an email: copy the body text, not the subject line.</li>
+        <li><span class="ic i-chat"></span>From a LINE group: press and hold the message, then Copy.</li>
+        <li><span class="ic i-doc"></span>From a PDF: select and copy the text. A screenshot cannot be pasted.</li></ul></section>
+      <section><h2 class="h3">If the result looks wrong</h2><p style="color:var(--mute);margin-top:8px">Follow the original notice. Then tell the team what went wrong, with any personal details removed from the notice.</p>
+        <p style="margin-top:14px"><a class="btn btn-line btn-sm" href="https://github.com/ARandomGuy9786/imaginary"><span class="ic i-gh"></span>Report a problem</a></p></section>
+    </aside>
+  </div>
+</div>

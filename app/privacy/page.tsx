@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Privacy" };
+
+export default function Privacy() {
+  return (
+    <div className="wrap">
+      <section className="priv-intro">
+        <h1 className="h1">Your notice is read, shown back to you, and forgotten</h1>
+        <p className="lead">IMAGINARY has no accounts and keeps nothing you paste. This is what happens to a notice, step by step.</p>
+      </section>
+      <ol className="journey">
+        <li><span className="ic i-clip" aria-hidden="true" /><h2>You paste it</h2><p>The text goes from your browser to the IMAGINARY server, and nowhere else.</p></li>
+        <li><span className="ic i-cpu" aria-hidden="true" /><h2>It is read in memory</h2><p>The server reads it with fixed rules. No outside service or AI company receives it.</p></li>
+        <li><span className="ic i-eye" aria-hidden="true" /><h2>You see the result</h2><p>Dates, actions and a summary are sent back to your browser.</p></li>
+        <li><span className="ic i-trash" aria-hidden="true" /><h2>It is gone</h2><p>Nothing is written to a database, a file or a log, not even when something goes wrong.</p></li>
+      </ol>
+      <section className="ask">
+        <h2 className="h2">What we ask of you</h2>
+        <ul>
+          <li><span className="ic i-warn" aria-hidden="true" />Do not paste your passport number, student ID, phone number or other personal details. Remove them from the notice first.</li>
+          <li><span className="ic i-warn" aria-hidden="true" />IMAGINARY warns you but cannot check what you paste.</li>
+          <li><span className="ic i-lock" aria-hidden="true" />There are no cookies for tracking and nothing to sign in to.</li>
+        </ul>
+      </section>
+      <p className="fine">
+        The public hosting service has not been chosen yet. Before IMAGINARY is published, this page will say whether
+        that service keeps its own access logs and what they contain.
+      </p>
+    </div>
+  );
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · In Focus — IMAGINARY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Reference: the black-and-white zoom-blur bridge photo. Everything else goes soft; what you must do comes into focus.
+   Signature: the original notice stays on screen, and only its dates and actions are in sharp black. On submit the
+   notice "racks focus" (blur 10px -> 0 on the key phrases, the rest settles to grey). */
+:root{--sky:#f3f4f3;--ink:#0f0f0f;--haze:#7c7f7d;--mid:#555756;--line:#dcdddc}
+body{background:var(--sky);color:var(--ink);font:500 17px/1.6 'Atkinson Hyperlegible Next',sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 40px 40px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.mark{font:700 22px/1 'Familjen Grotesk';letter-spacing:.14em}
+.btn{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
+.lens{margin-top:26px;padding:30px 34px;border-radius:16px;background:#fff;
+  box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
+.lens .cap{display:flex;gap:8px;align-items:center;color:var(--mid);font-size:14px;margin-bottom:12px}
+.notice{font:500 clamp(20px,2.1vw,27px)/1.5 'Familjen Grotesk';color:var(--haze);letter-spacing:-.005em}
+.notice mark{background:none;color:var(--ink);font-weight:700}
+.notice mark.d{border-bottom:3px solid var(--ink)}
+.res{display:grid;grid-template-columns:6fr 5fr 5fr;gap:30px;margin-top:30px}
+h2{font:700 15px/1 'Familjen Grotesk';letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.sum p{font-size:18px}.sum p+p{margin-top:6px}
+.dates li,.acts li{padding:10px 0;border-top:1px solid var(--line)}
+.dates b{display:block;font:700 20px/1.25 'Familjen Grotesk'}
+.dates span{color:var(--mid);font-size:15px}
+.acts li{display:flex;gap:10px;font-weight:500}
+.foot{margin-top:30px;color:var(--mid);font-size:13px;display:flex;justify-content:space-between}
+@media (max-width:820px){.wrap{padding:16px}.lens{padding:20px}.res{grid-template-columns:1fr}.foot{flex-direction:column;gap:4px}}
+</style></head>
+<body><div class="wrap">
+  <header class="top"><span class="mark">IMAGINARY</span><button class="btn"><span class="ic i-doc"></span>New notice</button></header>
+  <section class="lens" aria-label="Your notice, with dates and actions in focus">
+    <p class="cap"><span class="ic i-eye"></span>Your notice. Dates and actions are in focus.</p>
+    <p class="notice">Registration for the Thai language course for international students is now open. Students must <mark>register at the Language Centre</mark> by <mark class="d">15 November 2026</mark> and <mark>pay the course fee</mark> <mark class="d">within 7 days of registration</mark>. Classes start on <mark class="d">Monday, 1 December 2026</mark> in Building 3. Please <mark>bring a copy of your passport on the first day</mark>. The Language Centre is open from 9:00 to 16:00 on weekdays.</p>
+  </section>
+  <main class="res">
+    <section class="sum"><h2>Summary</h2><p>Registration for the Thai language course for international students is now open.</p><p>Students must register at the Language Centre by 15 November 2026 and pay the course fee within 7 days of registration.</p><p>Classes start on Monday, 1 December 2026 in Building 3.</p></section>
+    <section><h2><span class="ic i-cal"></span>Dates</h2><ul class="dates">
+      <li><b>15 November 2026</b><span>Register at the Language Centre</span></li>
+      <li><b>Within 7 days of registration</b><span>Pay the course fee</span></li>
+      <li><b>Monday, 1 December 2026</b><span>Classes start in Building 3</span></li></ul></section>
+    <section><h2><span class="ic i-check"></span>To do</h2><ul class="acts">
+      <li><span class="ic i-check"></span>Register at the Language Centre</li>
+      <li><span class="ic i-check"></span>Pay the course fee</li>
+      <li><span class="ic i-check"></span>Bring a copy of your passport on the first day</li></ul></section>
+  </main>
+  <footer class="foot"><span>Guidance, not an official university decision.</span><span>No account. Your notice is not saved.</span></footer>
+</div></body></html>

@@ -1,0 +1,9 @@
+/* Shared by every draft: reset, icons drawn with CSS masks from Phosphor SVGs */
+*{box-sizing:border-box}html,body{margin:0}
+.ic{display:inline-block;width:1.15em;height:1.15em;background:currentColor;vertical-align:-0.2em;flex:none;
+  -webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.i-warn{--i:url(icons/warning-circle-bold.svg)}.i-cal{--i:url(icons/calendar-dots-bold.svg)}
+.i-check{--i:url(icons/check-square-bold.svg)}.i-arrow{--i:url(icons/arrow-right-bold.svg)}
+.i-doc{--i:url(icons/file-text-bold.svg)}.i-eye{--i:url(icons/eye-bold.svg)}
+ul{margin:0;padding:0;list-style:none}h1,h2,h3,p{margin:0}
+button{font:inherit;cursor:pointer}
