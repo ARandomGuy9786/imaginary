@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { aiConfig } from "../lib/ai";
 
 export default function Home() {
+  const aiOn = aiConfig() !== null;
   return (
     <>
       <div className="wrap">
@@ -8,8 +10,8 @@ export default function Home() {
           <div>
             <h1 className="h1">Know what a university notice asks you to do, and by when.</h1>
             <p className="lead">
-              Paste a notice. IMAGINARY shows every date, every action and a three-sentence summary, all copied from
-              the notice itself. It never guesses.
+              Paste a notice. IMAGINARY shows every date and every action, copied word for word from the notice, and a
+              summary of three sentences or fewer. It never guesses.
             </p>
             <div className="row">
               <Link className="btn btn-main" href="/notices"><span className="ic i-clip" aria-hidden="true" />Paste a notice</Link>
@@ -54,7 +56,7 @@ export default function Home() {
             <ul className="keys">
               <li><span className="k"><span className="dot" /></span><div><b>Every date, exactly as written</b><p>&quot;15 November 2026&quot;, labelled with what it is for. &quot;Within 7 days&quot; stays &quot;within 7 days&quot;.</p></div></li>
               <li><span className="k"><span className="ic i-check" aria-hidden="true" /></span><div><b>Every action, starting with a verb</b><p>Submit the application form to the Student Affairs Office.</p></div></li>
-              <li><span className="k"><span className="ic i-quote" aria-hidden="true" /></span><div><b>A summary of three sentences or fewer</b><p>Picked from the notice&apos;s own sentences, in their own order.</p></div></li>
+              <li><span className="k"><span className="ic i-quote" aria-hidden="true" /></span><div><b>A summary of three sentences or fewer</b><p>{aiOn ? "Written in plain English, and checked so it adds no date the notice doesn't have." : "Picked from the notice's own sentences, in their own order."}</p></div></li>
             </ul>
           </div>
         </div>

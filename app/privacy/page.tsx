@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { aiConfig } from "../../lib/ai";
 
 export const metadata: Metadata = { title: "Privacy" };
 
 export default function Privacy() {
+  const ai = aiConfig();
   return (
     <div className="wrap">
       <section className="priv-intro">
@@ -10,10 +12,10 @@ export default function Privacy() {
         <p className="lead">IMAGINARY has no accounts and keeps nothing you paste. This is what happens to a notice, step by step.</p>
       </section>
       <ol className="journey">
-        <li><span className="ic i-clip" aria-hidden="true" /><h2>You paste it</h2><p>The text goes from your browser to the IMAGINARY server, and nowhere else.</p></li>
-        <li><span className="ic i-cpu" aria-hidden="true" /><h2>It is read in memory</h2><p>The server reads it with fixed rules. No outside service or AI company receives it.</p></li>
+        <li><span className="ic i-clip" aria-hidden="true" /><h2>You paste it</h2><p>{ai ? "The text goes from your browser to the IMAGINARY server." : "The text goes from your browser to the IMAGINARY server, and nowhere else."}</p></li>
+        <li><span className="ic i-cpu" aria-hidden="true" /><h2>It is read in memory</h2><p>{ai ? `The server reads it with fixed rules and also sends it to ${ai.providerName}, the AI service that writes the summary. ${ai.providerName}'s own policy decides what it keeps.` : "The server reads it with fixed rules. No outside service or AI company receives it."}</p></li>
         <li><span className="ic i-eye" aria-hidden="true" /><h2>You see the result</h2><p>Dates, actions and a summary are sent back to your browser.</p></li>
-        <li><span className="ic i-trash" aria-hidden="true" /><h2>It is gone</h2><p>Nothing is written to a database, a file or a log, not even when something goes wrong.</p></li>
+        <li><span className="ic i-trash" aria-hidden="true" /><h2>It is gone</h2><p>IMAGINARY writes nothing to a database, a file or a log, not even when something goes wrong.</p></li>
       </ol>
       <section className="ask">
         <h2 className="h2">What we ask of you</h2>

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { aiConfig } from "../../lib/ai";
 
 export const metadata: Metadata = { title: "How it works" };
 
 export default function HowItWorks() {
+  const ai = aiConfig();
   return (
     <div className="wrap">
       <section className="page-intro">
@@ -67,10 +69,11 @@ export default function HowItWorks() {
       <section className="why">
         <span className="ic i-cpu" aria-hidden="true" />
         <div>
-          <h2 className="h3">Why there is no AI model in this version</h2>
+          <h2 className="h3">{ai ? "Where the AI model comes in" : "Why there is no AI model right now"}</h2>
           <p className="muted" style={{ marginTop: 6 }}>
-            The team has no paid AI service. Reading with fixed rules has one big advantage: because it only copies words
-            from the notice, it cannot invent a date or an action.
+            {ai
+              ? `A free-tier AI model from ${ai.providerName} writes the summary and suggests dates and actions. Free models can make things up, so every date and action it suggests is kept only if its exact words are in the notice, and a summary that mentions a date the notice doesn't have is thrown away. The fixed rules above always run too, and take over if the AI is down or over its free limit.`
+              : "The team has no budget for a paid AI service, and the free-tier model is not switched on yet. Reading with fixed rules has one big advantage: because it only copies words from the notice, it cannot invent a date or an action."}
           </p>
         </div>
       </section>

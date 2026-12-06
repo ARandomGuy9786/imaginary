@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
+import { aiConfig, askModel, checkAiReply } from "../../../lib/ai";
 import { MAX_NOTICE_LENGTH, readNotice, validateNotice } from "../../../lib/notice";
 
 /**
  * POST /api/summarise  { "notice": "..." }
  *
- * Privacy (US-07): the notice is read in memory only. It is never written to
- * a database, a file or the server log, including when something goes wrong.
+ * 1. Fixed rules read the notice (always; this is also the backup).
+ * 2. If a free-tier AI model is configured, it reads the notice too, and its reply is
+ *    checked against the notice before anything is shown (lib/ai.ts).
+ * 3. If the model fails, is slow or is over its limit, the rules' result is returned.
+ *
+ * Privacy (US-07): the notice is read in memory only. It is never written to a
+ * database, a file or the server log, including when something goes wrong.
  */
 export async function POST(request: Request) {
   let body: unknown;
@@ -26,9 +32,19 @@ export async function POST(request: Request) {
   }
 
   try {
-    return NextResponse.json(readNotice(check.notice), {
-      headers: { "Cache-Control": "no-store" },
-    });
+    const rules = readNotice(check.notice);
+    const cfg = aiConfig();
+    let result: typeof rules & { source: "ai" | "rules" } = { ...rules, source: "rules" };
+    if (cfg) {
+      try {
+        const reply = await askModel(check.notice, cfg);
+        const checked = checkAiReply(check.notice, reply, rules);
+        result = { summary: checked.summary, dates: checked.dates, actions: checked.actions, source: checked.usedAi ? "ai" : "rules" };
+      } catch {
+        // AI down, slow or over its free limit: keep the rules' result. Nothing is logged.
+      }
+    }
+    return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch {
     // Deliberately no logging: an error report must not contain the notice (US-07).
     return NextResponse.json(

@@ -136,6 +136,9 @@ export default function NoticeSimplifier() {
               </section>
               <section className="sum">
                 <h2><span className="ic i-quote" aria-hidden="true" />Summary</h2>
+                <p className="caps" data-testid="source" style={{ marginBottom: 10 }}>
+                  {result.source === "ai" ? "Written by the AI model, checked against your notice" : "Picked from the notice's own sentences"}
+                </p>
                 <div data-testid="summary">{result.summary.map((s, i) => <p key={i}>{s}</p>)}</div>
               </section>
             </div>
@@ -217,7 +220,7 @@ export default function NoticeSimplifier() {
                 <ul>
                   <li><span className="dot" style={{ marginTop: 7 }} /><div><b>Dates</b><p>Every date in the notice, exactly as written, with what it is for.</p></div></li>
                   <li><span className="ic i-check" style={{ marginTop: 3 }} aria-hidden="true" /><div><b>What you need to do</b><p>Every action, starting with a verb.</p></div></li>
-                  <li><span className="ic i-quote" style={{ marginTop: 3 }} aria-hidden="true" /><div><b>Summary</b><p>Three sentences or fewer from the notice itself.</p></div></li>
+                  <li><span className="ic i-quote" style={{ marginTop: 3 }} aria-hidden="true" /><div><b>Summary</b><p>Three sentences or fewer, with no date the notice doesn&apos;t have.</p></div></li>
                   <li><span className="ic i-eye" style={{ marginTop: 3 }} aria-hidden="true" /><div><b>Your notice, in focus</b><p>The original, with its dates and actions marked so you can check them.</p></div></li>
                 </ul>
               </>

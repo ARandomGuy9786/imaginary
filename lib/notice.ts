@@ -22,6 +22,8 @@ export type NoticeResult = {
   summary: string[];
   dates: LabelledDate[];
   actions: string[];
+  /** "ai" when the free-tier AI model's checked reply was used, otherwise "rules". */
+  source?: "ai" | "rules";
 };
 
 export type ValidationResult =
@@ -129,7 +131,7 @@ const DATE_LEAD =
   "(?:\\s*(?:by|on|before|until|till|from|at|after|no later than|not later than|starting|due|is|are|will be|between))?";
 
 /** Removes date phrases (and the word that introduces them) from a clause. */
-function stripDates(clause: string): string {
+export function stripDates(clause: string): string {
   let out = clause;
   for (const d of findDates(clause)) {
     const escaped = d.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

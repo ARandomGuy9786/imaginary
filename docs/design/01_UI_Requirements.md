@@ -103,7 +103,7 @@ Every state is designed, not left to the browser.
 |---|---|
 | UI-N-20 | **Dates:** each date exactly as written in the notice, with its label underneath, in the order it appears. |
 | UI-N-21 | **Actions:** each action as a line starting with a verb, copied from the notice. |
-| UI-N-22 | **Summary:** at most three sentences, copied from the notice (team rule until the Customer answers Q5). |
+| UI-N-22 | **Summary:** at most three sentences (team rule until the Customer answers Q5). Written by the free-tier AI model when it is on, otherwise picked from the notice's own sentences; either way it may not mention a date the notice does not contain. The card says which. |
 | UI-N-23 | **The first date in the notice** may be given extra emphasis, but it is called "First date in the notice", never "next deadline", because the app does not work out which date comes first. |
 
 ## 6. How it works (`/how-it-works`)

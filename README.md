@@ -23,7 +23,20 @@ The team has no paid AI service, so this version reads notices with **fixed rule
 - dates such as "15 November 2026", "Monday, 1 December", "15/11/2026", "next Friday", "within 7 days of registration", "tomorrow";
 - actions such as "Please register…", "Students must submit…", or sentences that start with a verb like "Bring…".
 
-A free AI model can be added later behind the same function, without changing the screen.
+A free-tier AI model can be switched on behind these rules (see below).
+
+## Free-tier AI model (optional)
+
+The app works without AI. To switch on a free-tier AI model, add these four **Environment Variables** in Vercel (Project → Settings → Environment Variables), then redeploy. Never put the key in the code or in a chat.
+
+| Name | What to put |
+|---|---|
+| `AI_API_KEY` | The key from your provider's website |
+| `AI_BASE_URL` | The provider's OpenAI-compatible address, for example `https://generativelanguage.googleapis.com/v1beta/openai` (Google Gemini), `https://api.groq.com/openai/v1` (Groq) or `https://openrouter.ai/api/v1` (OpenRouter). Check the provider's documentation for the current address. |
+| `AI_MODEL` | A model name from the provider's list of free models |
+| `AI_PROVIDER_NAME` | The name shown to students on the Privacy page, for example `Google Gemini` |
+
+**What happens to the AI's answer (`lib/ai.ts`):** a date or action is kept only if its exact words are in the notice; a summary that mentions a date the notice does not contain is thrown away; the rules' findings are always kept, and the AI only adds what they missed. If the AI is down, slow (over 8 seconds) or over its free limit, the rules answer instead. With AI on, the Privacy and How it works pages say so automatically, because the notice is then sent to the provider (check its data policy: open question Q11).
 
 ## Run it on your laptop
 
@@ -43,7 +56,7 @@ For development with automatic reload: `npm run dev`.
 npm test
 ```
 
-15 automated tests check the focus view of the original notice (`tests/focus.test.ts`) and the Lab 6-1 examples (GWT-1, GWT-3, GWT-4, GWT-5), the Lab 6-2 rules (E2, E3), the three-sentence summary and the input checks (E1, E4, E5). Manual tests for Lab 11-1 are in the course folder `Lab11-1`.
+25 automated tests check the AI safety check (`tests/ai.test.ts`), the focus view of the original notice (`tests/focus.test.ts`) and the Lab 6-1 examples (GWT-1, GWT-3, GWT-4, GWT-5), the Lab 6-2 rules (E2, E3), the three-sentence summary and the input checks (E1, E4, E5). Manual tests for Lab 11-1 are in the course folder `Lab11-1`.
 
 ## Assumptions to confirm with Teletubbies
 
