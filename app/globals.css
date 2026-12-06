@@ -80,7 +80,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* focus text */
 .focus{color:var(--soft)}
 .focus .a{color:var(--ink);font-weight:700}
-.focus .d{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.focus .d{color:var(--ink);font-weight:400;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
 /* sheet = the parked object */
 .sheet{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow)}
