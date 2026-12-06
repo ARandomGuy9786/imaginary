@@ -29,7 +29,7 @@ What we do **not** take: the mask, the car, the castle or any figure (T28, T29: 
 2. **Layouts differ by page type** (T26, T11): a split hero with a working example on Home, a two-pane workspace on Notices, a vertical sequence on How it works, a four-step journey on Privacy, an accordion on Help. One header and footer everywhere (T40).
 3. **The product proves itself**: every page that explains something shows it on a real sample notice, not with icons and claims.
 4. **Buttons look like buttons** (T15): filled ink for the main action, outlined for the secondary one, 44 px tall, never text-only.
-5. **Rounded corners everywhere, 12 px on panels and 10 px on controls; the only sharp-stepped shape is the orange square** (the aesthetic exception Nick asked for in Lyfe).
+5. **Rounded corners everywhere, 12 px on panels and 10 px on controls; the only sharp-stepped shape is the orange square** (a deliberate aesthetic exception).
 
 ## 4. Specs
 

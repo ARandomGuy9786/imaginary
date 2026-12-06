@@ -1,7 +1,7 @@
 # IMAGINARY — UI Requirements
 
 **Version:** draft 1, 6 December 2026 · **Owner:** ROCKER NIKIVII (Development Team) · **Product Owner:** Teletubbies
-**Status:** approved by Nick on 6 December 2026 and built into the app the same day (all pages and states in sections 3 to 9).
+**Status:** approved by the team on 6 December 2026 and built into the app the same day (all pages and states in sections 3 to 9).
 
 This document says what the website must contain and how each page must behave. It does not set colours or fonts; that is the design brief's job. Requirements are numbered so tests and Trello cards can point at them (for example `UI-N-04`).
 

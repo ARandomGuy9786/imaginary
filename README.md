@@ -1,6 +1,6 @@
 # IMAGINARY — Notice Simplifier
 
-Built by **ROCKER NIKIVII** (Min Htet Aung 6705140054, Lin Khant Pyae 6705140055, Nay Linn Htin 6705140047) for the Customer Team **Teletubbies**. Course 192-304 Agile Software Development.
+Built by **ROCKER NIKIVII** (Min Htet Aung, Lin Khant Pyae, Nay Linn Htin) for the Customer Team **Teletubbies**. Course 192-304 Agile Software Development.
 
 The site has five pages: **Home** (`/`), the **Notice Simplifier** (`/notices`), **How it works**, **Privacy** and **Help**. The design is described in `docs/design/` (UI requirements and design brief; approved 6 December 2026).
 
