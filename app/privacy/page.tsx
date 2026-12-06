@@ -24,8 +24,9 @@ export default function Privacy() {
         </ul>
       </section>
       <p className="fine">
-        The public hosting service has not been chosen yet. Before IMAGINARY is published, this page will say whether
-        that service keeps its own access logs and what they contain.
+        IMAGINARY runs on Vercel. Like any web host, Vercel records basic information about each request so the
+        service can run, such as which page was opened and when. The text of your notice is sent inside the request
+        and IMAGINARY never writes it to a log.
       </p>
     </div>
   );

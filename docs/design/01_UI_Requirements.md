@@ -123,7 +123,7 @@ Every state is designed, not left to the browser.
 |---|---|
 | UI-P-01 | What happens to a notice, as four steps: you paste it; it is read in the server's memory; the result is shown; it is gone. No database, no log line, no outside service. |
 | UI-P-02 | What we ask: do not paste passport numbers, student IDs or phone numbers. The app warns but cannot check. |
-| UI-P-03 | No account, no cookies for tracking. (Confirm before publishing: hosting may add its own logs; say so if it does.) |
+| UI-P-03 | No account, no cookies for tracking. The page names the host (Vercel) and says it records basic request information, never the notice text. |
 
 ## 8. Help (`/help`)
 
